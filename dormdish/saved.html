@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Saved Recipes – Dorm Dish</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body data-page="saved">
+
+  <header class="site-header">
+    <a href="index.html" class="logo">Dorm Dish</a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="recipe-generator.html">Recipe Generator</a>
+      <a href="saved.html" aria-current="page">Saved</a>
+      <a href="help.html">Help/FAQ</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="panel">
+      <h1>Saved Recipes</h1>
+      <input class="text-input" type="search" id="saved-search" aria-label="Search saved recipes" placeholder="Search Saved Recipes...">
+
+      <div class="filters" role="group" aria-label="Filter by kitchen setup">
+        <button type="button" class="chip" data-filter="all" aria-pressed="true">All Saved (0)</button>
+        <button type="button" class="chip" data-filter="microwave" aria-pressed="false"><svg class="setup-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2"/><rect x="5" y="8" width="10" height="8" rx="1"/><circle cx="18" cy="9" r="1"/><circle cx="18" cy="13" r="1"/><path d="M17 16h2"/></svg>Microwave Only</button>
+        <button type="button" class="chip" data-filter="none" aria-pressed="false"><svg class="setup-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M5.6 5.6l12.8 12.8"/></svg>No cook / no oven</button>
+        <button type="button" class="chip" data-filter="full" aria-pressed="false"><svg class="setup-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="7" cy="7" r="2"/><circle cx="17" cy="7" r="2"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/><rect x="8" y="10" width="8" height="4" rx="1"/></svg>Full Kitchen</button>
+        <button type="button" class="chip" data-filter="burner" aria-pressed="false"><svg class="setup-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="15" width="16" height="5" rx="1"/><path d="M12 14c-2-1.5-2.2-3.4-.7-5.1.2 1.4 1.2 1.8 1.5 2.7 1-1.2 1-2.4.3-3.8 2.7 1.6 3.3 4.3 1.4 6.2"/></svg>Hot plate/Single Burner</button>
+      </div>
+    </section>
+
+    <p class="empty" id="empty" hidden></p>
+    <ul class="recipe-grid" id="grid"></ul>
+    <dialog id="recipe-dialog"></dialog>
+  </main>
+
+  <footer class="site-footer">
+    <a href="index.html#steps">How It Works</a>
+    <a href="index.html#contact">Contact</a>
+    <a href="index.html#ingredient-tips">Ingredient Tips</a>
+  </footer>
+
+  <script src="app.js" defer></script>
+</body>
+</html>

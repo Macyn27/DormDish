@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Help/FAQ – Dorm Dish</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body data-page="faq">
+
+  <header class="site-header">
+    <a href="index.html" class="logo">Dorm Dish</a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="recipe-generator.html">Recipe Generator</a>
+      <a href="saved.html">Saved</a>
+      <a href="help.html" aria-current="page">Help/FAQ</a>
+    </nav>
+  </header>
+
+  <div class="page-band" aria-hidden="true"></div>
+
+  <main>
+    <div class="faq">
+      <label class="faq-search-label" for="faq-search">Ask Your Question</label>
+      <input
+        class="faq-search"
+        id="faq-search"
+        type="search"
+        placeholder="Search questions about setup, substitutions, steps, etc...">
+
+      <h2>Frequently Asked Questions</h2>
+
+      <details class="faq-item" open>
+        <summary>Do I need exact measurements when searching ingredients?</summary>
+        <p class="faq-answer">No, you do not need to input any measurements. Simple type in your ingredient and click add.</p>
+      </details>
+
+      <details class="faq-item">
+        <summary>Can I use Dorm Dish without a full kitchen?</summary>
+        <p class="faq-answer">Yes. Pick Microwave Only, Hot plate / Single Burner or No cook / no oven under Kitchen Equipment and we will only suggest recipes that need that setup.</p>
+      </details>
+
+      <details class="faq-item">
+        <summary>How do the dietary filters work?</summary>
+        <p class="faq-answer">We check each recipe's ingredient list for things like meat, dairy, gluten or nuts. It is an automatic check, so always read labels yourself, especially if you have an allergy.</p>
+      </details>
+      <details class="faq-item" data-search-only>
+        <summary>How do I add more than one ingredient?</summary>
+        <p class="faq-answer">Enter an ingredient and click Add, or press Enter. Repeat for each ingredient before generating recipes.</p>
+      </details>
+      <details class="faq-item" data-search-only>
+        <summary>How do I save a recipe?</summary>
+        <p class="faq-answer">Click Save on a recipe, then find it on the Saved page. Saved recipes stay in this browser on this device.</p>
+      </details>
+      <details class="faq-item" data-search-only>
+        <summary>Do I need an internet connection?</summary>
+        <p class="faq-answer">Yes. Dorm Dish needs an internet connection to search TheMealDB for recipes.</p>
+      </details>
+      <details class="faq-item" data-search-only>
+        <summary>What if no recipes match my search?</summary>
+        <p class="faq-answer">Try adding more ingredients or removing a time, equipment, or dietary filter.</p>
+      </details>
+      <details class="faq-item" data-search-only>
+        <summary>Can I choose more than one dietary restriction?</summary>
+        <p class="faq-answer">Yes. Select all the dietary restrictions you want to apply to your recipe search.</p>
+      </details>
+      <details class="faq-item" data-search-only>
+        <summary>Will my saved recipes appear on another device?</summary>
+        <p class="faq-answer">No. Saved recipes are stored in this browser on this device and do not sync between devices.</p>
+      </details>
+      <p class="empty" id="faq-none" hidden>No matching questions. Try different words.</p>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <a href="index.html#steps">How It Works</a>
+    <a href="index.html#contact">Contact</a>
+    <a href="index.html#ingredient-tips">Ingredient Tips</a>
+  </footer>
+
+  <script src="app.js" defer></script>
+</body>
+</html>

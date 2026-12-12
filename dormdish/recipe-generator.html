@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Recipe Generator – Dorm Dish</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body data-page="generator">
+
+  <header class="site-header">
+    <a href="index.html" class="logo">Dorm Dish</a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="recipe-generator.html" aria-current="page">Recipe Generator</a>
+      <a href="saved.html">Saved</a>
+      <a href="help.html">Help/FAQ</a>
+    </nav>
+  </header>
+
+  <main>
+    <form class="panel" id="gen-form" action="results.html" method="get">
+
+      <h1>Ingredient Search</h1>
+      <div class="ing-row">
+        <input class="text-input" type="text" id="ing-input" autocomplete="off" aria-label="Ingredient search" placeholder="Enter available Ingredients...">
+        <button type="button" class="btn-secondary" id="add-btn">Add</button>
+      </div>
+      <input type="hidden" name="ing" id="ing-hidden">
+      <ul class="ing-chips" id="ing-chips" aria-label="Your ingredients"></ul>
+      <p class="form-msg" id="form-msg" role="alert"></p>
+
+      <!-- Kitchen equipment -->
+      <fieldset class="option-group cols-2" style="margin-top:18px">
+        <legend class="panel-label" style="padding:0">Kitchen Equipment</legend>
+        <div class="option">
+          <input type="checkbox" id="eq-microwave" name="equipment" value="microwave">
+          <label for="eq-microwave">
+            <svg class="setup-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2"/><rect x="5" y="8" width="10" height="8" rx="1"/><circle cx="18" cy="9" r="1"/><circle cx="18" cy="13" r="1"/><path d="M17 16h2"/></svg>
+            Microwave Only
+          </label>
+        </div>
+        <div class="option">
+          <input type="checkbox" id="eq-hotplate" name="equipment" value="hotplate">
+          <label for="eq-hotplate">
+            <svg class="setup-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="15" width="16" height="5" rx="1"/><path d="M12 14c-2-1.5-2.2-3.4-.7-5.1.2 1.4 1.2 1.8 1.5 2.7 1-1.2 1-2.4.3-3.8 2.7 1.6 3.3 4.3 1.4 6.2"/></svg>
+            Hot plate / Single Burner
+          </label>
+        </div>
+        <div class="option">
+          <input type="checkbox" id="eq-nocook" name="equipment" value="no-cook">
+          <label for="eq-nocook">
+            <svg class="setup-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M5.6 5.6l12.8 12.8"/></svg>
+            No cook / no oven
+          </label>
+        </div>
+        <div class="option">
+          <input type="checkbox" id="eq-full" name="equipment" value="full-kitchen">
+          <label for="eq-full">
+            <svg class="setup-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="7" cy="7" r="2"/><circle cx="17" cy="7" r="2"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/><rect x="8" y="10" width="8" height="4" rx="1"/></svg>
+            Full Kitchen
+          </label>
+        </div>
+      </fieldset>
+
+      <!-- Prep and cook time -->
+      <fieldset class="option-group inline option-grid cols-4" style="margin-top:8px">
+        <legend class="panel-label" style="padding:0">Prep and Cook Time</legend>
+        <div class="option">
+          <input type="radio" id="time-10" name="time" value="10">
+          <label for="time-10">Under 10 mins</label>
+        </div>
+        <div class="option">
+          <input type="radio" id="time-20" name="time" value="20">
+          <label for="time-20">Under 20 mins</label>
+        </div>
+        <div class="option">
+          <input type="radio" id="time-45" name="time" value="45">
+          <label for="time-45">Under 45 mins</label>
+        </div>
+        <div class="option">
+          <input type="radio" id="time-60" name="time" value="60">
+          <label for="time-60">Under 1 hour</label>
+        </div>
+      </fieldset>
+
+      <!-- Dietary restrictions -->
+      <fieldset class="option-group inline option-grid cols-5" style="margin-top:8px">
+        <legend class="panel-label" style="padding:0">Dietary Restrictions</legend>
+        <div class="option">
+          <input type="checkbox" id="diet-gf" name="diet" value="gluten-free">
+          <label for="diet-gf">Gluten-Free</label>
+        </div>
+        <div class="option">
+          <input type="checkbox" id="diet-df" name="diet" value="dairy-free">
+          <label for="diet-df">Dairy-Free</label>
+        </div>
+        <div class="option">
+          <input type="checkbox" id="diet-vegan" name="diet" value="vegan">
+          <label for="diet-vegan">Vegan</label>
+        </div>
+        <div class="option">
+          <input type="checkbox" id="diet-veg" name="diet" value="vegetarian">
+          <label for="diet-veg">Vegetarian</label>
+        </div>
+        <div class="option">
+          <input type="checkbox" id="diet-nut" name="diet" value="nut-free">
+          <label for="diet-nut">Nut Free</label>
+        </div>
+      </fieldset>
+
+      <div class="generator-actions">
+        <button type="submit" class="btn-primary btn-wide">Generate Recipes</button>
+        <button type="reset" class="btn-secondary">Clear all</button>
+      </div>
+
+    </form>
+  </main>
+
+  <footer class="site-footer">
+    <a href="index.html#steps">How It Works</a>
+    <a href="index.html#contact">Contact</a>
+    <a href="index.html#ingredient-tips">Ingredient Tips</a>
+  </footer>
+
+  <script src="app.js" defer></script>
+</body>
+</html>

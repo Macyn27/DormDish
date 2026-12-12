@@ -1,0 +1,852 @@
+/* ==========================================================
+   Dorm Dish – shared styles (Home + Help/FAQ)
+   ========================================================== */
+
+:root {
+  --cream: #ece2dc;
+  --pink: #d9a59d;
+  --red: #ab4d43;
+  --green: #34502f;
+  --green-dark: #2f4a2b;
+  --ink: #1f1f1f;
+  --footer-text: #b9c2b5;
+  --radius: 8px;
+  --font: "Plus Jakarta Sans", "Poppins", "Segoe UI", system-ui, -apple-system, sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font);
+  color: var(--ink);
+  background: var(--cream);
+  line-height: 1.4;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+main {
+  flex: 1;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+:focus-visible {
+  outline: 3px solid var(--green);
+  outline-offset: 2px;
+}
+
+/* ---------- Header / nav ---------- */
+
+.site-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 18px 6vw 16px;
+  background: var(--cream);
+}
+
+.logo {
+  font-size: 1.9rem;
+  font-weight: 800;
+  color: var(--green);
+  letter-spacing: -0.01em;
+}
+
+.site-nav {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.site-nav a {
+  font-size: 0.8rem;
+  padding: 4px 14px;
+  border: 1px solid #6b6b6b;
+  border-radius: 999px;
+  background: transparent;
+  transition: background 0.15s ease;
+}
+
+.site-nav a:hover {
+  background: rgba(0, 0, 0, 0.06);
+}
+
+/* current page = underlined text, no pill border */
+.site-nav a[aria-current="page"] {
+  border-color: transparent;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  padding-inline: 6px;
+}
+
+.site-nav a[aria-current="page"]:hover {
+  background: transparent;
+}
+
+/* ---------- Hero (home) ---------- */
+
+.hero {
+  background: var(--pink);
+  padding: 32px 6vw 20px;
+  text-align: center;
+}
+
+.hero-image {
+  display: block;
+  width: min(90%, 1000px);
+  aspect-ratio: 4 / 1;
+  object-fit: cover;
+  object-position: center;
+  margin: 0 auto 16px;
+}
+
+.btn-primary {
+  display: inline-block;
+  min-width: 300px;
+  padding: 10px 24px;
+  background: var(--green);
+  color: #fff;
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 500;
+  border: 0;
+  border-radius: var(--radius);
+  cursor: pointer;
+  transition: background 0.15s ease;
+  margin-bottom: 8px;
+}
+
+.btn-primary:hover {
+  background: var(--green-dark);
+}
+
+/* ---------- Why Dorm Dish ---------- */
+
+.why {
+  padding: 20px 3.2vw 18px;
+  text-align: center;
+}
+
+.why h2 {
+  margin: 0 0 6px;
+  font-size: 1.05rem;
+  font-weight: 600;
+}
+
+.why p {
+  margin: 0 auto 18px;
+  max-width: 78ch;
+  font-size: 0.75rem;
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+.steps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.step {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 10px 14px;
+  background: var(--red);
+  color: #fff;
+  border-radius: var(--radius);
+  font-size: 0.9rem;
+  font-weight: 600;
+  min-height: 32px;
+  text-align: center;
+}
+
+.step-num {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #fff;
+  color: var(--red);
+  font-size: 0.6rem;
+  font-weight: 600;
+}
+
+/* ---------- Ingredient tips ---------- */
+
+.tips {
+  margin: 20px 3.2vw 22px;
+  padding: 16px 16px 24px;
+  background: var(--pink);
+  border-radius: var(--radius);
+}
+
+.contact {
+  margin: 20px 3.2vw 22px;
+  padding: 16px 16px 24px;
+  background: var(--pink);
+  border-radius: var(--radius);
+}
+
+.contact h2 {
+  margin: 0 0 8px;
+  text-align: center;
+  font-size: 1rem;
+  font-weight: 500;
+}
+
+.contact p {
+  margin: 0;
+  text-align: center;
+  font-size: 0.8rem;
+}
+
+.contact a {
+  color: var(--green);
+  font-weight: 600;
+  text-decoration: underline;
+  overflow-wrap: anywhere;
+}
+
+.tips h2 {
+  margin: 0 0 12px;
+  text-align: center;
+  font-size: 1rem;
+  font-weight: 500;
+}
+
+.tips ol {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 34px;
+}
+
+.tips li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.8rem;
+  font-weight: 500;
+  line-height: 1.7;
+}
+
+.tip-num {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--red);
+  color: #fff;
+  font-size: 0.55rem;
+  font-weight: 600;
+}
+
+/* ---------- Help / FAQ ---------- */
+
+.page-band {
+  height: 70px;
+  background: var(--pink);
+}
+
+.faq {
+  padding: 8px 4vw 36px;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.faq-search-label {
+  display: block;
+  margin: 6px 0 4px 2.5vw;
+  font-size: 0.8rem;
+  font-weight: 500;
+}
+
+.faq-search {
+  display: block;
+  width: 95%;
+  margin: 0 auto 28px;
+  padding: 12px 14px;
+  font-family: inherit;
+  font-size: 0.75rem;
+  color: var(--ink);
+  background: transparent;
+  border: 1px solid #8a8a8a;
+  border-radius: 10px;
+}
+
+.faq-search::placeholder {
+  color: #8c8c8c;
+}
+
+.faq h2 {
+  margin: 0 0 8px;
+  font-size: 0.85rem;
+  font-weight: 500;
+}
+
+.faq-item {
+  margin-bottom: 12px;
+  border: 1px solid #8a8a8a;
+  border-radius: 10px;
+  background: transparent;
+}
+
+.faq-item summary {
+  position: relative;
+  display: block;
+  list-style: none;
+  cursor: pointer;
+  padding: 16px 64px 16px 22px;
+  font-size: 0.8rem;
+  font-weight: 500;
+}
+
+.faq-item summary::-webkit-details-marker {
+  display: none;
+}
+
+/* closed state = red circle with + */
+.faq-item summary::after {
+  content: "+";
+  position: absolute;
+  right: 22px;
+  top: 50%;
+  transform: translateY(-50%);
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--red);
+  color: #fff;
+  font-size: 0.85rem;
+  line-height: 1;
+}
+
+/* open state = green circle with – */
+.faq-item[open] summary {
+  padding-bottom: 6px;
+}
+
+.faq-item[open] summary::after {
+  content: "\2212";
+  background: var(--green);
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.faq-item .faq-answer {
+  margin: 0;
+  padding: 0 64px 16px 22px;
+  font-size: 0.8rem;
+  font-weight: 400;
+}
+
+/* ---------- Footer ---------- */
+
+.site-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding: 18px 5vw;
+  background: var(--green);
+}
+
+.site-footer a {
+  min-width: 150px;
+  padding: 12px 22px;
+  text-align: center;
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--footer-text);
+  border: 1px solid #9aa597;
+  border-radius: 10px;
+  background: transparent;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.site-footer a:hover {
+  background: rgba(255, 255, 255, 0.08);
+  color: #fff;
+}
+
+.site-footer a:focus-visible {
+  outline-color: #fff;
+}
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: 720px) {
+  .site-nav {
+    width: 100%;
+  }
+
+  .site-nav a {
+    display: flex;
+    flex: 1 1 auto;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding-inline: 10px;
+  }
+
+  .steps {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .hero-image {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+  }
+
+  .btn-primary {
+    min-width: 0;
+    width: 100%;
+  }
+
+  .site-footer {
+    flex-direction: column;
+  }
+
+  .site-footer a {
+    width: 100%;
+  }
+
+  .faq-search {
+    width: 100%;
+  }
+
+  .faq-search-label {
+    margin-left: 0;
+  }
+
+  .text-input,
+  .faq-search {
+    font-size: 1rem;
+  }
+}
+
+
+/* ==========================================================
+   Dorm Dish – styles for Saved + Recipe Generator pages.
+   Needs the :root variables from styles.css.
+   Paste into styles.css, or keep as a separate file linked after it.
+   ========================================================== */
+
+/* ---------- Shared panel + inputs ---------- */
+
+.panel {
+  margin: 0 3.2vw 16px;
+  padding: 18px 20px 20px;
+  background: var(--pink);
+  border-radius: var(--radius);
+}
+
+.panel h1,
+.panel h2 {
+  margin: 0 0 10px;
+  font-size: 1.05rem;
+  font-weight: 600;
+}
+
+.panel-label {
+  display: block;
+  margin: 18px 0 8px;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.text-input {
+  display: block;
+  width: 100%;
+  padding: 12px 14px;
+  font-family: inherit;
+  font-size: 0.8rem;
+  color: var(--ink);
+  background: var(--cream);
+  border: 1px solid #8a8a8a;
+  border-radius: 10px;
+}
+
+.text-input::placeholder {
+  color: #7d7d7d;
+}
+
+.icon {
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  margin-right: 8px;
+  vertical-align: -2px;
+  border: 1.5px dashed currentColor;
+  border-radius: 50%;
+}
+
+.setup-icon {
+  display: inline-block;
+  width: 18px;
+  height: 18px;
+  margin-right: 7px;
+  vertical-align: -4px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* ---------- Buttons ---------- */
+
+.btn-secondary {
+  display: inline-block;
+  padding: 10px 22px;
+  font-family: inherit;
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--ink);
+  background: transparent;
+  border: 1px solid #6b6b6b;
+  border-radius: var(--radius);
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+.btn-secondary:hover {
+  background: rgba(0, 0, 0, 0.07);
+}
+
+.btn-primary.btn-wide {
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+  font-size: 0.9rem;
+}
+
+/* ==========================================================
+   Recipe Generator
+   ========================================================== */
+
+.option-group {
+  display: grid;
+  gap: 10px 18px;
+  border: 0;
+  margin: 0;
+  padding: 0;
+}
+
+.option-group.cols-2 {
+  grid-template-columns: repeat(2, 1fr);
+}
+
+.option-group.inline {
+  grid-template-columns: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 14px;
+}
+
+.option-group.center {
+  justify-content: center;
+}
+
+.option-group.inline.option-grid {
+  display: grid;
+  width: 100%;
+  gap: 10px 14px;
+}
+
+.option-group.inline.option-grid.cols-4 {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.option-group.inline.option-grid.cols-5 {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+
+.option-group.inline.option-grid > legend {
+  width: 100%;
+  margin: 18px 0 8px;
+  text-align: center;
+}
+
+.option-group.inline.option-grid .option,
+.option-group.inline.option-grid .option label {
+  width: 100%;
+}
+
+/* checkbox/radio styled as a toggle button – no JavaScript needed */
+.option {
+  position: relative;
+}
+
+.option input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.option label {
+  display: block;
+  padding: 10px 14px;
+  text-align: center;
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--green);
+  background: transparent;
+  border: 1.5px solid var(--green);
+  border-radius: var(--radius);
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.option label:hover {
+  background: rgba(52, 80, 47, 0.12);
+}
+
+.option input:checked + label {
+  background: var(--green);
+  color: #fff;
+}
+
+.option input:focus-visible + label {
+  outline: 3px solid var(--green);
+  outline-offset: 2px;
+}
+
+.option-group.inline .option label {
+  padding-inline: 22px;
+}
+
+.generator-actions {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 18px;
+  margin-top: 26px;
+}
+
+.generator-actions .btn-secondary {
+  padding-inline: 34px;
+  border-color: var(--green);
+  color: var(--green);
+}
+
+/* ==========================================================
+   Saved Recipes
+   ========================================================== */
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.chip {
+  padding: 6px 14px;
+  font-family: inherit;
+  font-size: 0.7rem;
+  font-weight: 500;
+  color: var(--green);
+  background: transparent;
+  border: 1.5px solid var(--green);
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.chip:hover {
+  background: rgba(52, 80, 47, 0.12);
+}
+
+.chip[aria-pressed="true"] {
+  background: var(--green);
+  color: #fff;
+}
+
+.recipe-grid {
+  list-style: none;
+  margin: 0 3.2vw 24px;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 18px;
+}
+
+.recipe-card {
+  display: flex;
+  flex-direction: column;
+  padding: 14px 16px 16px;
+  background: var(--pink);
+  border-radius: var(--radius);
+}
+
+.recipe-meta {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 0.75rem;
+  font-weight: 500;
+}
+
+.recipe-name {
+  margin: 10px 0 6px;
+  font-size: 1.15rem;
+  font-weight: 600;
+}
+
+.recipe-ingredients {
+  margin: 0 0 26px;
+  font-size: 0.8rem;
+  font-weight: 500;
+}
+
+.recipe-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-top: auto;
+}
+
+.btn-view,
+.btn-remove {
+  padding: 9px 14px;
+  font-family: inherit;
+  font-size: 0.8rem;
+  font-weight: 500;
+  text-align: center;
+  border: 0;
+  border-radius: var(--radius);
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+.btn-view {
+  background: var(--green);
+  color: #fff;
+}
+
+.btn-view:hover {
+  background: var(--green-dark);
+}
+
+.btn-remove {
+  background: var(--cream);
+  color: var(--red);
+}
+
+.btn-remove:hover {
+  background: #f6ede8;
+}
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: 720px) {
+  .option-group.cols-2 {
+    grid-template-columns: 1fr;
+  }
+
+  .option-group.inline.option-grid.cols-4,
+  .option-group.inline.option-grid.cols-5 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .option-group.inline.option-grid.cols-5 .option:last-child {
+    grid-column: 1 / -1;
+  }
+
+  .generator-actions {
+    grid-template-columns: 1fr;
+  }
+
+  .recipe-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ==========================================================
+   Functional additions: ingredient chips, results, recipe dialog
+   ========================================================== */
+
+.ing-row { display: flex; gap: 10px; }
+.ing-row .btn-secondary { border-color: var(--green); color: var(--green); padding-inline: 24px; }
+
+.ing-chips { list-style: none; margin: 10px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.ing-chip {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 4px 6px 4px 12px; font-size: 0.75rem; font-weight: 500;
+  max-width: 100%; overflow-wrap: anywhere;
+  color: #fff; background: var(--red); border-radius: 999px;
+}
+.ing-chip button {
+  width: 18px; height: 18px; padding: 0; line-height: 1; cursor: pointer;
+  color: var(--red); background: #fff; border: 0; border-radius: 50%; font-size: 0.8rem;
+}
+.form-msg { min-height: 1em; margin: 6px 0 0; font-size: 0.75rem; font-weight: 600; color: var(--red); }
+
+.summary { margin: 0 0 4px; font-size: 0.8rem; font-weight: 500; }
+.status { margin: 0 0 12px; font-size: 0.85rem; }
+.notice { margin: 10px 0 0; padding: 8px 12px; font-size: 0.7rem; background: var(--cream); border-radius: var(--radius); }
+.empty { margin: 0 3.2vw 24px; font-size: 0.85rem; text-align: center; }
+.empty[hidden], .faq-item[hidden] { display: none; }
+.btn-secondary { text-decoration: none; }
+
+.btn-save {
+  padding: 9px 14px; font-family: inherit; font-size: 0.8rem; font-weight: 500;
+  color: var(--green); background: var(--cream); border: 0; border-radius: var(--radius); cursor: pointer;
+}
+.btn-save:hover { background: #f6ede8; }
+
+#recipe-dialog {
+  width: min(680px, 92vw); max-height: 88vh; padding: 0; color: var(--ink);
+  background: var(--cream); border: 0; border-radius: 12px;
+}
+#recipe-dialog::backdrop { background: rgba(0, 0, 0, 0.5); }
+.dialog-body { position: relative; padding: 24px 26px 28px; font-size: 0.85rem; }
+.dialog-body h2 { margin: 0 36px 4px 0; font-size: 1.3rem; color: var(--green); }
+.dialog-body h3 { margin: 18px 0 6px; font-size: 0.95rem; }
+.dialog-body img { display: block; width: 100%; max-height: 260px; object-fit: cover; margin-top: 12px; border-radius: var(--radius); }
+.dialog-meta { margin: 0; font-size: 0.75rem; }
+.dialog-ings { columns: 2; padding-left: 18px; margin: 0; }
+.dialog-ings .have { font-weight: 600; color: var(--green); }
+.dialog-body ol { padding-left: 20px; margin: 0; }
+.dialog-body ol li { margin-bottom: 8px; line-height: 1.5; }
+.dialog-body a { color: var(--red); font-weight: 600; }
+.dialog-close {
+  position: absolute; top: 16px; right: 18px; width: 30px; height: 30px; cursor: pointer;
+  font-size: 1.2rem; line-height: 1; color: #fff; background: var(--red); border: 0; border-radius: 50%;
+}
+
+@media (max-width: 720px) {
+  .dialog-ings { columns: 1; }
+  .dialog-body { padding: 20px; }
+  .ing-row { flex-direction: column; }
+}

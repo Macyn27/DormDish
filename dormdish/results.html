@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Your Recipes – Dorm Dish</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body data-page="results">
+
+  <header class="site-header">
+    <a href="index.html" class="logo">Dorm Dish</a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="recipe-generator.html" aria-current="page">Recipe Generator</a>
+      <a href="saved.html">Saved</a>
+      <a href="help.html">Help/FAQ</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="panel">
+      <h1>Your Recipes</h1>
+      <p id="summary" class="summary"></p>
+      <p id="status" class="status" role="status" aria-live="polite"></p>
+      <a id="edit-link" class="btn-secondary" href="recipe-generator.html">Edit search</a>
+      <div id="notes"></div>
+    </section>
+
+    <ul class="recipe-grid" id="grid"></ul>
+    <dialog id="recipe-dialog"></dialog>
+  </main>
+
+  <footer class="site-footer">
+    <a href="index.html#steps">How It Works</a>
+    <a href="index.html#contact">Contact</a>
+    <a href="index.html#ingredient-tips">Ingredient Tips</a>
+  </footer>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
